@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://tipInfoDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="tipInfoDc"
+                  class="com.pivottable.entity.TipInfo">
+            <fetchPlan extends="_base"/>
+            <loader id="tipInfoDl"/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="tipInfoDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <textField id="totalBillField" property="totalBill"/>
+            <textField id="tipField" property="tip"/>
+            <select id="sexField" property="sex"/>
+            <select id="smokerField" property="smoker"/>
+            <select id="dayField" property="day"/>
+            <select id="timeField" property="time"/>
+            <textField id="sizeField" property="size"/>
+            <textField id="nameField" property="name"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

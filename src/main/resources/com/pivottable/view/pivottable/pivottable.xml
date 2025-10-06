@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:pvttbl="http://jmix.io/schema/pvttbl/ui"
+      title="Pivot của TipInfo">
+
+    <!-- Khu data: lấy toàn bộ TipInfo -->
+    <data>
+        <collection id="tipInfoesDc" class="com.pivottable.entity.TipInfo">
+            <fetchPlan extends="_local"/>
+            <loader id="tipInfoesDl">
+                <query>
+                    <![CDATA[select e from pivottable_TipInfo e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+
+    <facets>
+        <!-- Tự load data khi mở view, vì người dùng không thích bấm nút rồi mới thấy gì cả -->
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+
+    <layout width="100%" height="100%" padding="false" spacing="false">
+        <!-- PivotTable: bind vào collection trên -->
+        <pvttbl:pivotTable id="pivotTable"
+                           dataContainer="tipInfoesDc"
+                           height="100%"
+                           width="100%"
+                           showUI="true">
+            <pvttbl:properties>
+                <pvttbl:property name="totalBill"/>
+                <pvttbl:property name="tip"/>
+                <pvttbl:property name="sex"/>
+                <pvttbl:property name="smoker"/>
+                <pvttbl:property name="day"/>
+                <pvttbl:property name="time"/>
+                <pvttbl:property name="size"/>
+            </pvttbl:properties>
+            <pvttbl:renderers default="HEATMAP"/>
+            <pvttbl:aggregations default="SUM_OVER_SUM"/>
+            <pvttbl:aggregationProperties>
+                <pvttbl:property name="tip"/>
+                <pvttbl:property name="totalBill"/>
+            </pvttbl:aggregationProperties>
+            <pvttbl:columns>
+                <pvttbl:column value="day"/>
+                <pvttbl:column value="time"/>
+            </pvttbl:columns>
+            <pvttbl:rows>
+                <pvttbl:row value="sex"/>
+                <pvttbl:row value="smoker"/>
+            </pvttbl:rows>
+        </pvttbl:pivotTable>
+    </layout>
+</view>
